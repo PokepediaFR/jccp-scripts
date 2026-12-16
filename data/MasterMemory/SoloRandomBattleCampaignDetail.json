@@ -1,8 +1,14 @@
 [
-  {
-    "CampaignID": "Campaign_EventGroup_C1",
-    "EventGroupID": "EventGroup_C1",
-    "ScheduleID": "SC_EV_2610000_DR_RAM_01",
-    "NewsID": "2610000_07"
-  }
+ {
+  "CampaignID": "Campaign_EventGroup_C1",
+  "EventGroupID": "EventGroup_C1",
+  "ScheduleID": "SC_EV_2610000_DR_RAM_01",
+  "NewsID": "2610000_07"
+ },
+ {
+  "CampaignID": "Campaign_EventGroup_C2",
+  "EventGroupID": "EventGroup_C2",
+  "ScheduleID": "SC_EV_2612000_DR_RAM_01",
+  "NewsID": "2612000_09"
+ }
 ]

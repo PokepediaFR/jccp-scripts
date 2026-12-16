@@ -1,7 +1,7 @@
 [
-  {
-    "Id": "THANK_REWARD_DAILY_LIMIT",
-    "Key": 0,
-    "ValueInt64": 5
-  }
+ {
+  "Id": "THANK_REWARD_DAILY_LIMIT",
+  "Key": 0,
+  "ValueInt64": 5
+ }
 ]
