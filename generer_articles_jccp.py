@@ -75,6 +75,8 @@ DISCRIMINANTS_NOM_REEL = (
     "ADDITIONAL_NAME_Tasogare",  # Necrozma Crinière du Couchant
     "ADDITIONAL_NAME_Hisui",  # Formes de Hisui (comme les autres régions)
 )
+# Pokémon sans forme non régionale : leur région ne fait pas partie du nom réel
+NOMS_SANS_REGION = ("Terraiste",)
 # Mots initiaux exclus de la valeur d'une forme (d'autres peuvent s'ajouter)
 MOTS_EXCLUS_FORME = ("Forme",)
 # Particules retirées d'un discriminant (de la Team Rocket, d'Alola…)
@@ -941,13 +943,23 @@ def nettoyer_forme(texte):
     return PARTICULES_RE.sub("", texte)
 
 
+def nom_reel_carte(loc, msid, symbole=None):
+    """Retourner le nom réel d'une carte (sans région si NOMS_SANS_REGION)."""
+    base = loc.nom(msid, "base", symbole)
+    if base is not None and nettoyer(EX_RE.sub("", base, count=1)) in (
+        NOMS_SANS_REGION
+    ):
+        return base
+    return loc.nom(msid, "reel", symbole)
+
+
 def decrire_noms(donnees, genre, carte):
     """Décrire les noms d'une carte dans toutes les langues utiles."""
     jeu = donnees.jeu
     msid = msid_nom(jeu, genre, carte)
     symbole = symbole_ex(jeu, genre, carte)
     loc_fr = donnees.locs[LANGUE_PRINCIPALE]
-    reel = loc_fr.nom(msid, "reel", symbole)
+    reel = nom_reel_carte(loc_fr, msid, symbole)
     formes = {"forme": None, "dresseur": None}
     for type_discriminant, cle, texte in loc_fr.discriminants(msid):
         if type_discriminant == DISCRIMINANT_DRESSEUR:

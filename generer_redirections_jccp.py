@@ -15,6 +15,8 @@ from generer_articles_jccp import (
     construire_jeu,
     msid_nom,
     nom_extension,
+    nom_reel_carte,
+    symbole_ex,
     trouver_dossier,
     trouver_extension,
 )
@@ -50,7 +52,8 @@ def sujet_scan(jeu, loc, genre, carte):
     """Retourner la catégorie de scan d'une carte (Pokémon ou Dresseur)."""
     if genre == "dresseur":
         return "Scan de carte Dresseur"
-    nom = loc.nom(msid_nom(jeu, genre, carte), "reel")
+    msid = msid_nom(jeu, genre, carte)
+    nom = nom_reel_carte(loc, msid, symbole_ex(jeu, genre, carte))
     return f"Scan de carte représentant {nom}"
 
 
